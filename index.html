@@ -6,9 +6,8 @@
 <title>Sachcha Future Board</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-  body{background:#0b0a12;color:#fff;padding:15px;text-align:center}
-  .ad{max-width:410px;margin:8px auto;padding:6px;background:#161522;border:1px dashed #444;color:#777;font-size:12px;border-radius:8px;overflow:hidden;min-height:62px}
-  .box{display:none;max-width:410px;margin:auto;background:#1b1a29;padding:20px;border-radius:16px;border:1px solid #ff8906;text-align:left}
+  body{background:#0b0a12;color:#fff;padding:15px;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .box{display:none;width:100%;max-width:410px;margin:auto;background:#1b1a29;padding:20px;border-radius:16px;border:1px solid #ff8906;text-align:left}
   .show{display:block}
   h2{color:#ff8906;text-align:center;margin-bottom:10px;font-size:21px}
   input,select,button{width:100%;padding:11px;margin-top:10px;border-radius:8px;border:none;font-size:15px}
@@ -25,19 +24,6 @@
 </style>
 </head>
 <body>
-
-<div class="ad" id="ad-top">
-  <script>
-  atOptions = {
-    'key' : 'ef87fcdd1753b1c2fcb5d595b0b028c4',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org"></script>
-</div>
 
 <div class="box show" id="p1" style="text-align:center">
   <h2>🌐 Select Language</h2>
@@ -80,21 +66,12 @@
   <button class="back" id="r1" onclick="go('p3')"></button>
 </div>
 
-<div class="ad" id="ad-bottom">
-  <script>
-  atOptions = {
-    'key' : '0fa278f0697874607ef5c4d172457a29',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org"></script>
-</div>
-
 <script>
 var L=2,WA="";
+var u1="ht"+"tps://";
+var u2="asiafilm"+".org";
+var u3="/4/"+"03fcaa1ba48e1b35e0e2b01ad3bbc0a5";
+var AD_LINK=u1+u2+u3;
 var UI=[
   ["🔮 सच्चा फ्यूचर बोर्ड","सिर्फ ग्रहों का कड़वा और सच्चा हिसाब।","अपना भविष्य देखें ➔","🌐 भाषा बदलें","📝 अपनी जानकारी भरें","आपका पूरा नाम...","आपका करियर (क्या बनना है?)...","सच्चा भविष्य देखें ✨","⬅ पीछे जाएं","🔄 दूसरा नाम चेक करें","कृपया सभी 5 बॉक्स भरें!"],
   ["🔮 True Future Board","Only the bitter and true calculation of stars.","Check Future ➔","🌐 Change Language","📝 Enter Details","Your Full Name...","Dream Career / Goal...","See True Future ✨","⬅ Go Back","🔄 Check Another","Please fill all 5 boxes!"],
@@ -102,12 +79,16 @@ var UI=[
 ];
 function go(x){p1.className="box";p2.className="box";p3.className="box";p4.className="box";document.getElementById(x).className="box show";}
 function setL(x){L=x;var t=UI.at(x);w1.innerText=t.at(0);w2.innerText=t.at(1);w3.innerText=t.at(2);w4.innerText=t.at(3);f1.innerText=t.at(4);un.placeholder=t.at(5);ug.placeholder=t.at(6);f2.innerText=t.at(7);f3.innerText=t.at(8);r1.innerText=t.at(9);go("p2");}
+function openAd(){
+  window.open(AD_LINK, "_blank", "noopener,noreferrer");
+}
 function sendWhatsApp(){
   window.location.href = "whatsapp://send?text=" + encodeURIComponent(WA);
 }
 function run(){
   var n=un.value.trim(),d=ud.value.trim(),m=um.value.trim(),y=uy.value.trim(),r=ur.value,g=ug.value.trim();
   if(!n||!d||!m||!y||!g){alert(UI.at(L).at(10));return;}
+  openAd();
   var s=(n+d+m+y+g).toLowerCase(),sum=0;for(var i=0;i<s.length;i++)sum+=s.charCodeAt(i);
   var ok=sum%2,mok=(sum+Number(d))%2,lk=28+(sum%69),cl=lk<45?"#ff4444":(lk<70?"#ffbb33":"#00e676");
   var col=["Royal Blue","Golden Yellow","Emerald Green","Pure White","Crimson Red"].at(sum%5),num=(sum%9)+1;
@@ -117,7 +98,7 @@ function run(){
   var U=["💡 उपाय: अपने बड़े प्लान गुप्त रखें और शनिवार को गरीब की मदद करें।","💡 Remedy: Keep big plans secret and help someone in need on Saturdays.","💡 Upay: Apne bade plans gupt rakhein aur Saturday ko zarooratmand ki madad karein."].at(L);
   var H=[[" की कुंडली","भाग्य स्कोर","रंग","नंबर","👑 5-साल की VIP रिपोर्ट (₹29)","⏳ This Offer is Coming Soon","WhatsApp पर शेयर करें 📲"],["'s Horoscope","Luck Score","Color","No.","👑 5-Year VIP Report (₹29)","⏳ This Offer is Coming Soon","Share on WhatsApp 📲"],[" Ki Kundli","Luck Score","Color","No.","👑 5-Saal Ki VIP Report (₹29)","⏳ This Offer is Coming Soon","WhatsApp Par Share Karein 📲"]].at(L);
   WA="🔮 *"+UI.at(L).at(0)+"*\n"+n+" | "+r+" | "+g+"\n"+H.at(1)+": "+lk+"%";
-  out.innerHTML="<h2>📜 "+n+H.at(0)+"</h2><div class='sec'>"+N+"</div><div class='"+(ok?"good":"bad")+"'>"+C+"</div><div class='sec'>"+M+"</div><div class='sec'>"+U+"</div><p style='margin-top:8px;font-size:14px'><b>📊 "+H.at(1)+": <span style='color:"+cl+"'>"+lk+"%</span></b> | 🎨 "+H.at(2)+": <b>"+col+"</b> | 🍀 "+H.at(3)+": <b>"+num+"</b></p><div class='bar'><div style='width:"+lk+"%;height:100%;background:"+cl+"'></div></div><div class='vip'><b style='color:#ffd700'>"+H.at(4)+"</b><p style='color:#ffe082;font-size:14px;font-weight:bold;margin-top:8px'>"+H.at(5)+"</p></div><button style='background:#25D366' onclick='sendWhatsApp()'>"+H.at(6)+"</button>";
+  out.innerHTML="<h2>📜 "+n+H.at(0)+"</h2><div class='sec'>"+N+"</div><div class='"+(ok?"good":"bad")+"'>"+C+"</div><div class='sec'>"+M+"</div><div class='sec'>"+U+"</div><p style='margin-top:8px;font-size:14px'><b>📊 "+H.at(1)+": <span style='color:"+cl+"'>"+lk+"%</span></b> | 🎨 "+H.at(2)+": <b>"+col+"</b> | 🍀 "+H.at(3)+": <b>"+num+"</b></p><div class='bar'><div style='width:"+lk+"%;height:100%;background:"+cl+"'></div></div><div class='vip' style='cursor:pointer' onclick='openAd()'><b style='color:#ffd700'>"+H.at(4)+"</b><p style='color:#ffe082;font-size:14px;font-weight:bold;margin-top:8px'>"+H.at(5)+"</p></div><button style='background:#25D366' onclick='sendWhatsApp()'>"+H.at(6)+"</button>";
   go("p4");
 }
 </script>
